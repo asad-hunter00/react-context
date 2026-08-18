@@ -1,0 +1,1 @@
+background-color: ${(props) => (props.$active ? props.$color : 'transparent')};
