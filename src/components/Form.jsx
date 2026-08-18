@@ -1,25 +1,49 @@
-import styled from "styled-components"
+import styled from "styled-components";
+import { useContext } from "react";
+import { userContext } from "./Button.styled.jsx";
 
+const OuterCard = styled.div`
+  border: 2px solid black;
+  width: 400px;
+  padding: 20px;
+`;
 
+const InnerCard = styled.div`
+  border: 2px solid black;
+  padding: 20px;
 
+  background-color: ${(props) => {
+    if (props.theme === "dark") {
+      return "black";
+    } else {
+      return "white";
+    }
+  }};
 
-const FormStyled = styled.form`
-    border: 1px solid #ccc;
-    width: 300px;
-    height: 200px;
-`
+  color: ${(props) => {
+    if (props.theme === "dark") {
+      return "white";
+    } else {
+      return "black";
+    }
+  }};
+`;
 
+function Form({ children }) {
+  const theme = useContext(userContext);
 
-function Form() { 
-    return (
-       <>
-       <form>
-         <h1>Welcome</h1>
+  return (
+    <OuterCard>
+      <InnerCard theme={theme}>
+        <h1>Welcome</h1>
+
         <button>Sign up</button>
         <button>Sign in</button>
-       </form>
-       </>
-    )
+      </InnerCard>
+
+      {children}
+    </OuterCard>
+  );
 }
 
-export default Form
+export default Form;
